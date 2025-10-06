@@ -8,9 +8,31 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "black (>=25.1.0,<26.0.0)",
+    "flake8 (>=7.3.0,<8.0.0)",
+    "mypy (>=1.18.1,<2.0.0)",
+    "pre-commit (>=4.3.0,<5.0.0)",
+    "pandas (>=2.3.2,<3.0.0)",
+    "scikit-learn (>=1.7.2,<2.0.0)"
 ]
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "black (>=25.1.0,<26.0.0)",
+    "flake8 (>=7.3.0,<8.0.0)",
+    "mypy (>=1.18.1,<2.0.0)",
+    "pytest (>=8.4.2,<9.0.0)",
+    "locust (>=2.41.2,<3.0.0)",
+    "uvicorn (>=0.37.0,<0.38.0)",
+    "fastapi (>=0.118.0,<0.119.0)"
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: помечает тест как медленный"
+]
