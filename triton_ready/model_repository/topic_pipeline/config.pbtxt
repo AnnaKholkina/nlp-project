@@ -1,0 +1,26 @@
+name: "topic_pipeline"
+backend: "python"
+
+max_batch_size: 8
+
+input [
+  {
+    name: "TEXT"
+    data_type: TYPE_STRING
+    dims: [ -1 ]
+  }
+]
+
+output [
+  {
+    name: "LOGITS"
+    data_type: TYPE_FP32
+    dims: [ 13 ]
+  }
+]
+
+instance_group [
+  {
+    kind: KIND_CPU
+  }
+]
